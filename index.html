@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="todoApp">
+<head>
+    <title>Angular Task Manager</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f4f4;
+        }
+        .container {
+            margin-top: 100px;
+        }
+        input {
+            padding: 10px;
+            width: 200px;
+        }
+        button {
+            padding: 10px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+        }
+        li {
+            margin: 10px;
+            list-style: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body ng-controller="todoController">
+
+<div class="container">
+    <h1>AngularJS Task Manager</h1>
+
+    <input type="text" ng-model="task">
+    <button ng-click="addTask()">Add</button>
+
+    <ul>
+        <li ng-repeat="t in tasks" ng-click="removeTask($index)">
+            {{t}}
+        </li>
+    </ul>
+</div>
+
+<script>
+    var app = angular.module("todoApp", []);
+
+    app.controller("todoController", function($scope) {
+        $scope.tasks = [];
+
+        $scope.addTask = function() {
+            if ($scope.task) {
+                $scope.tasks.push($scope.task);
+                $scope.task = "";
+            }
+        };
+
+        $scope.removeTask = function(index) {
+            $scope.tasks.splice(index, 1);
+        };
+    });
+</script>
+
+</body>
+</html>
